@@ -1,0 +1,142 @@
+﻿<Window x:Class="CyberSecurityChatbot.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cybersecurity Chatbot"
+        Height="500"
+        Width="800"
+        Background="#0F172A">
+
+    <Grid Margin="10">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <StackPanel Grid.Row="0">
+
+            <TextBlock Text="🛡 CYBERSECURITY AWARENESS BOT"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="Cyan"
+                       HorizontalAlignment="Center"/>
+
+            <TextBlock x:Name="AsciiArtBlock"
+                       FontFamily="Consolas"
+                       Foreground="White"
+                       TextAlignment="Center"
+                       Margin="0,10"/>
+        </StackPanel>
+
+        <!-- CHAT AREA -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      Margin="0,10">
+
+            <TextBlock x:Name="ChatDisplay"
+                       TextWrapping="Wrap"
+                       Foreground="White"
+                       FontSize="16"/>
+        </ScrollViewer>
+
+        <!-- INPUT AREA -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal">
+
+            <TextBox x:Name="UserInput"
+                     Width="650"
+                     Height="35"
+                     FontSize="16"
+                     KeyDown="UserInput_KeyDown"/>
+
+            <Button Content="Send"
+                    Width="100"
+                    Height="35"
+                    Margin="10,0,0,0"
+                    Click="SendButton_Click"/>
+        </StackPanel>
+        <TabControl Margin="10">
+
+            <!-- Chat Tab -->
+            <TabItem Header="Chat">
+                <Grid>
+                    <!-- Your existing chatbot controls -->
+                </Grid>
+            </TabItem>
+
+            <!-- Task Assistant Tab -->
+            <TabItem Header="Task Assistant">
+                <StackPanel Margin="10">
+
+                    <TextBlock Text="Task Title"/>
+                    <TextBox x:Name="txtTaskTitle"/>
+
+                    <TextBlock Text="Description"/>
+                    <TextBox x:Name="txtTaskDescription"/>
+
+                    <TextBlock Text="Reminder"/>
+                    <TextBox x:Name="txtReminder"/>
+
+                    <Button Content="Add Task"
+                    Click="BtnAddTask_Click"/>
+
+                    <Button Content="Mark Complete"
+                    Click="BtnCompleteTask_Click"/>
+
+                    <Button Content="Delete Task"
+                    Click="BtnDeleteTask_Click"/>
+
+                    <DataGrid x:Name="dgTasks"
+                      Height="250"
+                      AutoGenerateColumns="True"/>
+
+                </StackPanel>
+            </TabItem>
+
+            <!-- Quiz Tab -->
+            <TabItem Header="Quiz">
+                <StackPanel Margin="10">
+
+                    <TextBlock x:Name="txtQuestion"
+                       FontSize="16"
+                       TextWrapping="Wrap"/>
+
+                    <RadioButton x:Name="rbA"/>
+                    <RadioButton x:Name="rbB"/>
+                    <RadioButton x:Name="rbC"/>
+                    <RadioButton x:Name="rbD"/>
+
+                    <Button Content="Submit Answer"
+                    Click="BtnSubmitAnswer_Click"/>
+
+                    <Button Content="Next Question"
+                    Click="BtnNextQuestion_Click"/>
+
+                    <TextBlock x:Name="txtFeedback"/>
+
+                    <TextBlock x:Name="txtScore"/>
+
+                </StackPanel>
+            </TabItem>
+
+            <!-- Activity Log Tab -->
+            <TabItem Header="Activity Log">
+                <StackPanel Margin="10">
+
+                    <TextBox x:Name="txtActivityLog"
+                     Height="300"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     IsReadOnly="True"/>
+
+                    <Button Content="Show More"
+                    Click="BtnShowMore_Click"/>
+
+                </StackPanel>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
